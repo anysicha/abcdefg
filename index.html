@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="경희대학교 산업경영공학과 학생이자 AI 강사 김상연의 작업과 활동을 소개합니다.">
+  <title>상연의 AI 작업실 | 김상연</title>
+  <style>
+    :root {
+      --ink: #18283B;
+      --navy: #17212D;
+      --muted: #5C7B92;
+      --text: #415063;
+      --white: #FFFFFF;
+      --soft: #E6EDF5;
+      --surface: #F6F8FB;
+      --line: #DCE4EC;
+      --max: 1160px;
+      --header: 70px;
+      --radius: 26px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 22px); }
+    body { margin: 0; background: var(--white); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.25; letter-spacing: -.045em; }
+    svg { display: block; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--muted); outline-offset: 5px; }
+    ::selection { background: var(--soft); color: var(--navy); }
+    .wrap { width: min(var(--max), calc(100% - 96px)); margin-inline: auto; }
+    .section { padding: 112px 0; }
+    .section-label { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 750; letter-spacing: .15em; color: var(--muted); margin-bottom: 17px; }
+    .section-label::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .section-title { font-size: clamp(32px, 4.3vw, 53px); font-weight: 760; }
+    .section-head { margin-bottom: 38px; }
+    .icon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .skip-link { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--navy); color: white; padding: 10px 18px; border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+
+    /* 01. 상단 고정 메뉴 */
+    .header { position: fixed; inset: 0 0 auto; height: var(--header); background: rgba(255,255,255,.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); z-index: 20; }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.04em; font-weight: 800; white-space: nowrap; }
+    .brand-mark { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; background: var(--navy); color: white; }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+    .nav a { font-size: 11px; letter-spacing: .07em; font-weight: 700; color: var(--text); padding: 10px 0; position: relative; }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--navy); }
+    .nav a[aria-current="location"]::after { content: ""; position: absolute; height: 2px; left: 0; right: 0; bottom: 3px; background: var(--navy); border-radius: 2px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; width: 43px; height: 43px; cursor: pointer; align-items: center; justify-content: center; }
+    .menu-toggle .close-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .close-icon { display: block; }
+
+    /* 02. HOME: 큰 문구와 사진, 버튼 하나 */
+    .hero { padding-top: var(--header); min-height: min(860px, 100svh); display: flex; align-items: center; }
+    .hero-inner { display: grid; grid-template-columns: 1.14fr .86fr; align-items: center; gap: clamp(40px, 6vw, 90px); padding-block: 66px 76px; }
+    .hero h1 { font-size: clamp(36px, 4.65vw, 66px); font-weight: 780; letter-spacing: -.065em; line-height: 1.23; }
+    .hero h1 .hero-accent { color: var(--muted); }
+    .hero h1 .hero-name { color: var(--navy); }
+    .hero h1 span { display: block; }
+    .primary-button { background: var(--navy); color: white; display: inline-flex; gap: 19px; align-items: center; justify-content: center; min-height: 54px; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: background .2s, transform .2s; }
+    .primary-button:hover { background: #33495F; transform: translateY(-2px); }
+    .primary-button .icon { width: 18px; height: 18px; }
+    .hero .primary-button { margin-top: 34px; }
+
+    /* 사진 자리표시자: 아래 JavaScript의 PHOTOS에 파일명을 넣으면 교체됩니다. */
+    .photo { position: relative; isolation: isolate; overflow: hidden; background: var(--soft); color: var(--muted); border: 1px solid var(--line); display: grid; place-items: center; margin: 0; }
+    .photo::before { content: ""; position: absolute; inset: 15px; border: 1px solid rgba(92,123,146,.23); border-radius: inherit; pointer-events: none; }
+    .photo .photo-placeholder { padding: 24px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .photo .photo-placeholder .icon { width: 39px; height: 39px; stroke-width: 1.25; }
+    .photo .photo-placeholder strong { font-size: 14px; color: #465F73; font-weight: 700; }
+    .photo .photo-placeholder small { font-size: 11px; letter-spacing: .04em; color: #526B7E; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; }
+    .photo.is-loaded img { opacity: 1; }
+    .photo.is-loaded .photo-placeholder, .photo.is-loaded::before { display: none; }
+    .profile-photo { aspect-ratio: 4 / 5; border-radius: 34px; max-height: 570px; width: 100%; }
+    .profile-photo .photo-placeholder .icon { width: 83px; height: 83px; stroke-width: 1; }
+    .profile-photo .photo-placeholder strong { font-size: 16px; }
+
+    /* 03. ABOUT */
+    .about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+    .about .section-title { max-width: 450px; }
+    .about-name { margin-top: 32px; font-size: 21px; font-weight: 800; letter-spacing: -.035em; }
+    .about-role { color: var(--muted); font-size: 14px; font-weight: 650; margin-top: 4px; }
+    .about-intro { font-size: 23px; line-height: 1.6; font-weight: 700; letter-spacing: -.04em; margin: 2px 0 21px; }
+    .about-copy { display: grid; gap: 15px; color: var(--text); font-size: 16px; line-height: 1.95; }
+    .about-details { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .about-details span { padding: 7px 12px; background: white; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 12px; font-weight: 600; }
+
+    /* 04. SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .skill-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: white; min-height: 224px; }
+    .icon-tile { display: grid; place-items: center; background: var(--soft); color: var(--navy); width: 52px; height: 52px; border-radius: 15px; }
+    .skill-card h3 { margin-top: 25px; font-size: 22px; font-weight: 750; }
+    .skill-card p { margin-top: 10px; color: var(--text); font-size: 15px; line-height: 1.7; }
+
+    /* 05. WORK: 강사 활동을 가장 크게 강조 */
+    .work { background: var(--surface); }
+    .work-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: stretch; }
+    .work-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: white; border-radius: var(--radius); overflow: hidden; }
+    .work-card.featured { border-color: #91A5B7; }
+    .work-visual { padding: 13px; display: grid; gap: 9px; background: var(--surface); }
+    .work-visual .photo { aspect-ratio: 16/9; border-radius: 15px; }
+    .work-visual .photo::before { inset: 9px; }
+    .work-visual .photo .photo-placeholder { gap: 5px; }
+    .work-visual .photo .photo-placeholder .icon { width: 32px; height: 32px; }
+    .work-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .work-card-body { padding: 28px 29px 32px; display: flex; flex-direction: column; flex: 1; }
+    .work-category { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; }
+    .work-category::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+    .featured .work-category { color: var(--navy); }
+    .work-card h3 { font-size: clamp(23px, 2.6vw, 32px); font-weight: 780; }
+    .work-meta { font-size: 13px; color: var(--muted); font-weight: 650; margin-top: 8px; }
+    .work-summary { font-size: 16px; line-height: 1.85; margin-top: 18px; color: var(--ink); font-weight: 600; }
+    .work-facts { display: grid; gap: 15px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
+    .work-facts dt { font-size: 13px; font-weight: 750; margin-bottom: 3px; }
+    .work-facts dd { margin: 0; font-size: 14px; color: var(--text); line-height: 1.85; }
+
+    /* 06. HOBBY */
+    .hobby { padding-block: 92px; }
+    .hobby-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .hobby-item { display: flex; align-items: center; gap: 18px; padding: 12px 22px; border-right: 1px solid var(--line); }
+    .hobby-item:first-child { padding-left: 0; }
+    .hobby-item:last-child { border: 0; }
+    .hobby-item .icon-tile { width: 58px; height: 58px; flex: none; }
+    .hobby-item h3 { font-size: 19px; font-weight: 750; }
+    .hobby-item p { font-size: 14px; color: var(--text); margin-top: 4px; }
+
+    /* 07. CONTACT */
+    .contact { padding: 0 0 70px; }
+    .contact-panel { border-radius: 34px; padding: 75px 26px; background: var(--soft); text-align: center; }
+    .contact-panel .section-label { justify-content: center; }
+    .contact-panel .section-title { font-size: clamp(31px, 4.5vw, 50px); }
+    .contact-panel p { color: var(--text); margin: 17px auto 0; max-width: 510px; font-size: 16px; }
+    .contact-panel .primary-button { margin-top: 25px; }
+    .contact-email { display: block; margin-top: 13px; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+    .footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--text); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer a { display: inline-flex; gap: 7px; align-items: center; font-weight: 650; }
+    .footer .icon { width: 15px; height: 15px; }
+
+    /* 스크롤 등장 효과: JavaScript가 없거나 모션 감소 설정이면 즉시 표시 */
+    .reveal-ready .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal-ready .reveal.is-visible, .reveal-ready .reveal:focus-within { opacity: 1; transform: none; }
+    @media (max-width: 1000px) {
+      .wrap { width: calc(100% - 64px); }
+      .section { padding-block: 86px; }
+      .hero-inner { gap: 32px; }
+      .hero h1 { font-size: clamp(33px, 5vw, 52px); }
+      .hobby { padding-block: 75px; }
+      .contact { padding-top: 0; }
+    }
+    @media (max-width: 760px) {
+      :root { --header: 64px; }
+      .wrap { width: calc(100% - 40px); }
+      .section { padding-block: 66px; }
+      .section-head { margin-bottom: 25px; }
+      .brand { font-size: 16px; }
+      .menu-toggle { display: flex; }
+      .nav { display: none; position: absolute; top: var(--header); left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); padding: 12px 20px 20px; flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 14px 20px rgba(23,33,45,.06); }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 13px 10px; font-size: 13px; min-height: 44px; }
+      .nav a[aria-current="location"] { background: var(--surface); border-radius: 8px; }
+      .nav a[aria-current="location"]::after { display: none; }
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; padding-block: 52px 42px; gap: 32px; }
+      .hero h1 { font-size: clamp(32px, 7.4vw, 51px); }
+      .hero .primary-button { margin-top: 25px; }
+      .profile-photo { aspect-ratio: 4/4.4; max-height: 530px; border-radius: 25px; }
+      .about-grid, .skills-grid, .work-grid, .hobby-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 27px; }
+      .about-name { margin-top: 22px; }
+      .about-intro { font-size: 21px; }
+      .about-copy { font-size: 15px; }
+      .skills-grid, .work-grid { gap: 13px; }
+      .skill-card { min-height: 0; padding: 23px; }
+      .skill-card h3 { margin-top: 16px; }
+      .work-card-body { padding: 23px; }
+      .work-card h3 { font-size: 25px; }
+      .hobby-item, .hobby-item:first-child { padding: 17px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .contact { padding-top: 0; padding-bottom: 40px; }
+      .contact-panel { padding: 53px 20px; border-radius: 25px; }
+      .footer-inner { align-items: flex-start; }
+    }
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero h1 { font-size: 30px; }
+      .work-thumbs .photo-placeholder small { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal-ready .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <noscript><style>@media(max-width:760px){.header{height:auto;position:sticky;top:0}.header-inner{flex-wrap:wrap;padding-block:10px;gap:5px}.menu-toggle{display:none}.nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;padding:0;box-shadow:none;border:0;gap:2px 10px}.nav a{min-height:0;padding:6px 2px}.hero{padding-top:0}}</style></noscript>
+</head>
+<body>
+  <!-- 내장 SVG 아이콘: 외부 이미지나 아이콘 라이브러리 필요 없음 -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="m5 17 7-12 7 12M8 13h8M5 20h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M3.5 21v-2a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7v2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="m8 10 3 3 5-5M12 16v5m-5 0h10"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.1-8.8 10.4-8.8 10.4S3.2 13.7 3.2 8.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.8 1.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9"/></symbol>
+    <symbol id="i-soccer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zm0 0V3m4 8 5-1.5M8 11 3 9.5m6.5 6-3 4m8-4 3 4"/></symbol>
+    <symbol id="i-basketball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8m0-12.8L5.6 18.4M3 12c5 0 9-4 9-9m0 18c0-5 4-9 9-9"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="상연의 AI 작업실, 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-brand"/></svg></span>
+        상연의 AI 작업실
+      </a>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">
+        <svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <nav class="nav" id="navigation" aria-label="주 메뉴">
+        <a href="#home" aria-current="location">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#work">WORK</a>
+        <a href="#hobby">HOBBY</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="home-title"><span>안녕하세요,</span> <span class="hero-accent">AI로 아이디어를</span> <span class="hero-accent">현실로 만들고</span> <span>가르치는</span> <span class="hero-name">김상연입니다.</span></h1>
+          <a class="primary-button" href="#work">활동 보러 가기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure class="photo profile-photo" data-photo="profile">
+          <div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><strong>프로필 사진</strong><small>PORTRAIT · 4:5</small></div>
+          <img alt="김상연 프로필 사진" hidden>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid reveal">
+        <div>
+          <div class="section-label">01 / ABOUT</div>
+          <h2 class="section-title" id="about-title">만들고, 배우고,<br>쉽게 전합니다.</h2>
+          <p class="about-name">김상연</p>
+          <p class="about-role">경희대학교 산업경영공학과 학생 · AI 강사</p>
+        </div>
+        <div>
+          <p class="about-intro">저는 AI로 아이디어를 직접 만들고, 그 방법을 쉽게 알려 주는 일을 하는 사람입니다.</p>
+          <div class="about-copy">
+            <p>경희대학교 산업경영공학과에서 공부하며 금융인텔리전스 연구실에서 랩인턴으로 활동하고 있습니다. 동시에 AI 강사로 바이브 코딩 수업을 진행하고 있어요.</p>
+            <p>코딩을 잘 몰라도 AI로 자기 아이디어를 직접 만들어 볼 수 있다는 점에 관심이 많습니다. 처음 해 보는 사람도 끝까지 따라올 수 있게 쉽게 설명하는 일을 좋아해요.</p>
+            <p>쉬는 날에는 축구와 농구를 하거나 음악을 듣습니다. 지금 진행 중인 AI 창업 프로젝트를 실제 서비스로 완성하고, 더 많은 사람이 AI로 무언가를 만들어 보는 경험을 하도록 돕고 싶습니다.</p>
+          </div>
+          <div class="about-details" aria-label="나를 표현하는 키워드"><span>성실함</span><span>AI 활용 · 바이브 코딩</span><span>가르치는 경험</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="section-label">02 / SKILLS</div><h2 class="section-title" id="skills-title">저를 이루는 세 가지.</h2></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-teach"/></svg></div><h3>잘하는 것</h3><p>처음 하는 사람도 따라올 수 있게 쉽게 설명하기</p></article>
+          <article class="skill-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div><h3>좋아하는 것</h3><p>축구, 농구, 음악 듣기</p></article>
+          <article class="skill-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div><h3>요즘 배우는 것</h3><p>AI를 활용한 앱 개발과 창업</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="section-label">03 / WORK</div><h2 class="section-title" id="work-title">아이디어를 행동으로.</h2></div>
+        <div class="work-grid">
+          <article class="work-card featured">
+            <div class="work-visual">
+              <figure class="photo" data-photo="teaching1"><div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><strong>AI 강의 현장</strong><small>LECTURE · 01</small></div><img alt="AI 교육 강의 현장 사진" hidden></figure>
+              <div class="work-thumbs">
+                <figure class="photo" data-photo="teaching2"><div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><strong>수업 모습</strong><small>LECTURE · 02</small></div><img alt="AI 실습 수업 사진" hidden></figure>
+                <figure class="photo" data-photo="worksheet"><div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><strong>직접 만든 활동지</strong><small>WORKSHEET</small></div><img alt="직접 제작한 AI 수업 활동지" hidden></figure>
+              </div>
+            </div>
+            <div class="work-card-body">
+              <div class="work-category">FEATURED / EDUCATION</div>
+              <h3>AI 교육 강사 활동</h3>
+              <p class="work-meta">경기도서관 AI 썸머스쿨 · AI 디지털배움터</p>
+              <p class="work-summary">AI를 처음 접하는 분들도 직접 만들어 볼 수 있도록, 실습 중심의 AI·바이브 코딩 수업을 기획하고 진행하고 있습니다.</p>
+              <dl class="work-facts">
+                <div><dt>내가 한 일</dt><dd>AI를 처음 접하는 수강생을 위해 AI 활용·바이브 코딩 수업을 기획하고 진행했습니다. 수업에 쓰는 활동지와 진행 대본도 직접 만들었습니다.</dd></div>
+                <div><dt>결과와 배운 점</dt><dd>어려운 내용을 쉬운 말과 실습 위주로 풀어내는 방법을 배웠습니다. 학생 멘토링과 교육 경험을 꾸준히 쌓고 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual">
+              <figure class="photo" data-photo="project"><div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><strong>서비스 화면 캡처</strong><small>PROJECT SCREEN</small></div><img alt="AI 서비스 프로젝트 화면" hidden></figure>
+              <figure class="photo" data-photo="award" style="aspect-ratio:32/9"><div class="photo-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><strong>경진대회 수상 사진</strong></div><img alt="AI·SW 경진대회 수상 사진" hidden></figure>
+            </div>
+            <div class="work-card-body">
+              <div class="work-category">PROJECT / AWARD</div>
+              <h3>AI·SW 경진대회 장려상</h3>
+              <p class="work-meta">2026년 6월</p>
+              <p class="work-summary">AI를 활용한 서비스를 직접 기획·개발해 AI·SW 경진대회에서 장려상을 받았고, 지금은 이를 창업 프로젝트로 발전시키고 있습니다.</p>
+              <dl class="work-facts">
+                <div><dt>내가 한 일</dt><dd>AI를 활용한 서비스 아이디어를 기획하고 직접 구현해 출품했습니다.</dd></div>
+                <div><dt>결과와 배운 점</dt><dd>장려상을 받았고, 아이디어를 실제로 동작하는 결과물로 만드는 과정을 경험했습니다. 이 경험이 지금의 AI 창업 프로젝트로 이어지고 있습니다.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hobby" id="hobby" aria-labelledby="hobby-title">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="section-label">04 / HOBBY</div><h2 class="section-title" id="hobby-title">일상에서 즐기는 것.</h2></div>
+        <div class="hobby-grid">
+          <article class="hobby-item"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-soccer"/></svg></div><div><h3>축구</h3><p>쉬는 날 즐기는 스포츠.</p></div></article>
+          <article class="hobby-item"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-basketball"/></svg></div><div><h3>농구</h3><p>움직이며 보내는 여가 시간.</p></div></article>
+          <article class="hobby-item"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div><div><h3>음악 듣기</h3><p>일상 속 음악과 함께하는 시간.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap reveal">
+        <div class="contact-panel">
+          <div class="section-label">05 / CONTACT</div>
+          <h2 class="section-title" id="contact-title">함께 이야기해요.</h2>
+          <p>AI 교육이나 프로젝트, 협업에 관한 이야기를 편하게 나누고 싶습니다.</p>
+          <!-- 이메일 주소를 변경하려면 href와 아래 표시 주소를 함께 수정하세요. -->
+          <a class="primary-button" href="mailto:abcde@gmail.com">이메일 보내기 <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+          <span class="contact-email">abcde@gmail.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© 김상연 · 상연의 AI 작업실</span><a href="#home">맨 위로 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></div></footer>
+
+  <script>
+    // ============================================================
+    // 사진 교체 방법: index.html과 같은 폴더에 images1.jpg, images2.jpg ...
+    // 순서대로 저장하세요. jpg, jpeg, png, webp, avif, gif 및 대문자 확장자를 자동 확인합니다.
+    // 사진이 없으면 자리표시자가 그대로 유지됩니다.
+    // ============================================================
+    const PHOTOS = {
+      profile: 'images2',   // 프로필 사진
+      teaching1: 'images1', // AI 교육 강의 현장 대표 사진
+      teaching2: 'images3', // 두 번째 강의 사진
+      worksheet: 'images4', // 직접 제작한 활동지
+      project: 'images5',   // AI 서비스 화면 캡처
+      award: 'images6'      // 경진대회 수상 사진
+    };
+    const extensions = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif'];
+    document.querySelectorAll('[data-photo]').forEach(figure => {
+      const source = PHOTOS[figure.dataset.photo];
+      if (!source) return;
+      const img = figure.querySelector('img');
+      const candidates = /^images\d+$/.test(source)
+        ? [...extensions, ...extensions.map(ext => ext.toUpperCase())].map(ext => `${source}.${ext}`)
+        : [source];
+      let next = 0;
+      function tryNext() {
+        if (next < candidates.length) img.src = candidates[next++];
+        else {
+          img.hidden = true;
+          figure.classList.remove('is-loaded');
+          img.removeAttribute('src');
+        }
+      }
+      img.addEventListener('load', () => {
+        img.hidden = false;
+        figure.classList.add('is-loaded');
+      });
+      img.addEventListener('error', tryNext);
+      tryNext();
+    });
+
+    // 모바일 메뉴 열기 및 닫기
+    const menu = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    const links = [...nav.querySelectorAll('a')];
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      nav.classList.toggle('is-open', open);
+    }
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.header')) setMenu(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) setMenu(false);
+    });
+
+    // 스크롤 위치에 맞춰 현재 메뉴 강조
+    const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+    let ticking = false;
+    function updateNav() {
+      const marker = window.scrollY + document.querySelector('.header').offsetHeight + 110;
+      let current = sections[0];
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) current = section;
+      });
+      if (window.scrollY > 10 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+      links.forEach(link => {
+        if (link.getAttribute('href') === '#' + current.id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+      ticking = false;
+    }
+    function requestNavUpdate() {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateNav); }
+    }
+    window.addEventListener('scroll', requestNavUpdate, { passive: true });
+    window.addEventListener('resize', requestNavUpdate);
+    updateNav();
+
+    // 부담스럽지 않은 스크롤 등장 효과 (시스템 모션 감소 설정 존중)
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -25px 0px' });
+      document.documentElement.classList.add('reveal-ready');
+      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    }
+  </script>
+</body>
+</html>
